@@ -1,0 +1,38 @@
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_authz_core.c>
+    CGIPassAuth On
+</IfModule>
+
+<IfModule mod_setenvif.c>
+    SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1
+    SetEnvIf X-Agent-Knock "(.*)" HTTP_X_AGENT_KNOCK=$1
+</IfModule>
+
+# Block direct HTTP access to internal core, vault, env, and key material
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(core|_vault)(/|$) - [F,L]
+    RewriteRule \.(env|key|pem|pub|json|jsonl|bak|log|sql|sqlite|db|sample)$ - [F,L,NC]
+
+    RewriteCond %{HTTP:Authorization} .+
+    RewriteRule ^ - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    RewriteRule ^([a-z0-9._-]+(?:/[a-z0-9._-]+)*)/?$ index.php?route=$1 [L,QSA]
+</IfModule>
+
+# Fallback Apache 2.4 protection for sensitive dotfiles
+<FilesMatch "^\.(env|hub|ht)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>

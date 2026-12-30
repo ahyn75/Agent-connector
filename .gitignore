@@ -1,0 +1,23 @@
+# Local AgentBridge state, private keys, sessions & known hosts
+.agent-bridge/
+
+# Generated server upload bundles
+dist/
+
+# Dependencies & OS artifacts
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+
+# Private keys & certificates
+*.key
+*.pem
+*.pfx
+*.p12
+
+# Provisioned server vault secrets (keep templates & server configs tracked)
+server-template/**/_vault/.hub.env
+server-template/**/_vault/authorized_keys
+server-template/**/_vault/host_key.json
+server-template/**/_vault/storage/

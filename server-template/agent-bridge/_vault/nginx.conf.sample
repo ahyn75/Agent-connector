@@ -1,0 +1,10 @@
+# Add this inside your Nginx server { ... } block to protect AgentBridge internals
+location ~* /(agent-bridge|_vault|core)/.*\.(env|key|pem|pub|json|jsonl|bak|sql|sqlite|db)$ {
+    deny all;
+    return 404;
+}
+
+location ~* /agent-bridge/(_vault|core)/ {
+    deny all;
+    return 404;
+}

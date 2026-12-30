@@ -1,0 +1,12 @@
+{
+  "name": "agent-bridge",
+  "displayName": "AgentBridge SSH+",
+  "version": "2.0.0",
+  "description": "Stronger-than-SSH remote access for shared hosting without SSH or Git. Generates a single drop-in PHP upload folder with mutual-auth ECDH/AES-256-GCM encryption, MCP tools, atomic releases, SQL auto-discovery, and smart shell/PHP runtime.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Pack a drop-in AgentBridge server folder for my shared host URL",
+    "Check remote server health, PHP capabilities, and tail the latest error_log",
+    "Inspect my remote database tables and run a safe dry-run deployment"
+  ]
+}
